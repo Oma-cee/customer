@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+   <!-- Header -->
+    <header>
+        <div class="header-left">
+            <div class="logo">SupportHub</div>
+        </div>
+        <div class="user-info">
+            <span>Sarah Johnson</span>
+            <div class="avatar">SJ</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">Dashboard</div>
+                <div class="sidebar-item active">
+                    <span class="sidebar-icon">📊</span>
+                    <span>Overview</span>
+                    <span class="stat-badge">12</span>
+                </div>
+                <div class="sidebar-item">
+                    <span class="sidebar-icon">⭐</span>
+                    <span>Assigned to Me</span>
+                    <span class="stat-badge">3</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Queues</div>
+                <div class="sidebar-item">
+                    <span class="sidebar-icon">📥</span>
+                    <span>Inbox</span>
+                    <span class="stat-badge">8</span>
+                </div>
+                <div class="sidebar-item">
+                    <span class="sidebar-icon">⏳</span>
+                    <span>In Progress</span>
+                    <span class="stat-badge">5</span>
+                </div>
+                <div class="sidebar-item">
+                    <span class="sidebar-icon">✓</span>
+                    <span>Resolved</span>
+                    <span class="stat-badge">24</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Tools</div>
+                <div class="sidebar-item">
+                    <span class="sidebar-icon">⚙️</span>
+                    <span>Settings</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Tickets Panel -->
+            <div class="tickets-panel">
+                <div class="panel-header">
+                    <div class="panel-title">Tickets</div>
+                    <div class="search-box">
+                        <input type="text" placeholder="Search tickets...">
+                    </div>
+                    <div class="filters">
+                        <button class="filter-btn active">All</button>
+                        <button class="filter-btn">Open</button>
+                        <button class="filter-btn">High Priority</button>
+                        <button class="filter-btn">Unassigned</button>
+                    </div>
+                </div>
+
+                <div class="tickets-list">
+                    <div class="ticket-item active" onclick="selectTicket(this)">
+                        <div class="ticket-header">
+                            <div class="ticket-id">TKT-4521</div>
+                            <div class="ticket-meta">
+                                <span class="priority-label priority-critical">Critical</span>
+                                <span class="status-badge status-in-progress">In Progress</span>
+                            </div>
+                        </div>
+                        <div class="ticket-subject">Cannot login to account - urgent assistance needed</div>
+                        <div class="ticket-customer">
+                            <span>👤</span>
+                            <span>Emily Rodriguez</span>
+                        </div>
+                        <div class="ticket-time">2 hours ago</div>
+                    </div>
+
+                    <div class="ticket-item" onclick="selectTicket(this)">
+                        <div class="ticket-header">
+                            <div class="ticket-id">TKT-4520</div>
+                            <div class="ticket-meta">
+                                <span class="priority-label priority-high">High</span>
+                                <span class="status-badge status-open">Open</span>
+                            </div>
+                        </div>
+                        <div class="ticket-subject">Payment processing error on checkout page</div>
+                        <div class="ticket-customer">
+                            <span>👤</span>
+                            <span>Michael Chen</span>
+                        </div>
+                        <div class="ticket-time">4 hours ago</div>
+                    </div>
+
+                    <div class="ticket-item" onclick="selectTicket(this)">
+                        <div class="ticket-header">
+                            <div class="ticket-id">TKT-4519</div>
+                            <div class="ticket-meta">
+                                <span class="priority-label priority-medium">Medium</span>
+                                <span class="status-badge status-waiting">Waiting</span>
+                            </div>
+                        </div>
+                        <div class="ticket-subject">Feature request: Dark mode for mobile app</div>
+                        <div class="ticket-customer">
+                            <span>👤</span>
+                            <span>Jessica Wong</span>
+                        </div>
+                        <div class="ticket-time">6 hours ago</div>
+                    </div>
+
+                    <div class="ticket-item" onclick="selectTicket(this)">
+                        <div class="ticket-header">
+                            <div class="ticket-id">TKT-4518</div>
+                            <div class="ticket-meta">
+                                <span class="priority-label priority-low">Low</span>
+                                <span class="status-badge status-resolved">Resolved</span>
+                            </div>
+                        </div>
+                        <div class="ticket-subject">Documentation update needed for API v2</div>
+                        <div class="ticket-customer">
+                            <span>👤</span>
+                            <span>Alex Martinez</span>
+                        </div>
+                        <div class="ticket-time">1 day ago</div>
+                    </div>
+
+                    <div class="ticket-item" onclick="selectTicket(this)">
+                        <div class="ticket-header">
+                            <div class="ticket-id">TKT-4517</div>
+                            <div class="ticket-meta">
+                                <span class="priority-label priority-high">High</span>
+                                <span class="status-badge status-open">Open</span>
+                            </div>
+                        </div>
+                        <div class="ticket-subject">Integration failing with third-party service</div>
+                        <div class="ticket-customer">
+                            <span>👤</span>
+                            <span>David Kumar</span>
+                        </div>
+                        <div class="ticket-time">1 day ago</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conversation Panel -->
+            <div class="conversation-panel">
+                <div class="conversation-header">
+                    <div class="conversation-title">
+                        <h2>Cannot login to account - urgent assistance needed</h2>
+                        <div class="conversation-meta">
+                            <span><strong>Ticket:</strong> TKT-4521</span>
+                            <span><strong>Customer:</strong> Emily Rodriguez</span>
+                            <span><strong>Created:</strong> Today at 2:34 PM</span>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="action-btn secondary">Assign to Me</button>
+                        <button class="action-btn secondary">Close</button>
+                    </div>
+                </div>
+
+                <div class="messages">
+                    <div class="message-group">
+                        <div class="message-sender">
+                            <div class="message-sender-avatar">ER</div>
+                            <span>Emily Rodriguez - Customer</span>
+                        </div>
+                        <div class="message">
+                            <div class="message-content">
+                                I've been trying to log into my account for the past hour but keep getting an error message. It says "Invalid credentials" even though I'm using the correct password. I've tried resetting it but nothing works.
+                            </div>
+                            <div class="message-time">2:34 PM</div>
+                        </div>
+                    </div>
+
+                    <div class="message-group">
+                        <div class="message-sender">
+                            <div class="message-sender-avatar">SJ</div>
+                            <span>Sarah Johnson - Support Agent</span>
+                        </div>
+                        <div class="message">
+                            <div class="message-content">
+                                Hi Emily! I'm sorry to hear you're having trouble logging in. Let me help you troubleshoot this. First, can you tell me which browser you're using?
+                            </div>
+                            <div class="message-time">2:45 PM</div>
+                        </div>
+                    </div>
+
+                    <div class="message-group">
+                        <div class="message-sender">
+                            <div class="message-sender-avatar">ER</div>
+                            <span>Emily Rodriguez - Customer</span>
+                        </div>
+                        <div class="message">
+                            <div class="message-content">
+                                I'm using Chrome on Windows. I've also tried Safari but same issue. Is there a known problem?
+                            </div>
+                            <div class="message-time">2:52 PM</div>
+                        </div>
+                    </div>
+
+                    <div class="message-group">
+                        <div class="message-sender">
+                            <div class="message-sender-avatar">SJ</div>
+                            <span>Sarah Johnson - Support Agent</span>
+                        </div>
+                        <div class="message">
+                            <div class="message-content">
+                                Let me check our system status. Can you please try clearing your browser cache and cookies for our site? Sometimes this resolves authentication issues. Let me know if that helps!
+                            </div>
+                            <div class="message-time">3:01 PM</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reply-box">
+                    <div class="reply-input-wrapper">
+                        <textarea class="reply-input" placeholder="Type your message here..."></textarea>
+                        <div class="reply-actions">
+                            <span style="color: #666; font-size: 0.75rem;">Tip: Use @ to mention customers</span>
+                        </div>
+                    </div>
+                    <button class="send-btn">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function selectTicket(element) {
+            document.querySelectorAll('.ticket-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            element.classList.add('active');
+        }
+
+        // Add interactivity to filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Add interactivity to sidebar items
+        document.querySelectorAll('.sidebar-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Handle send button
+        document.querySelector('.send-btn').addEventListener('click', function() {
+            const textarea = document.querySelector('.reply-input');
+            if (textarea.value.trim()) {
+                console.log('Message sent:', textarea.value);
+                textarea.value = '';
+                textarea.focus();
+            }
+        });
+
+        // Auto-expand textarea
+        document.querySelector('.reply-input').addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+    </script> 
+</body>
+</html>
